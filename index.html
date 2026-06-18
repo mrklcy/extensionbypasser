@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExtSpoof – Photo Extension Changer</title>
+  <meta name="description" content="Change your photo file extensions to disguised ones while keeping the image data fully intact. Educational tool for understanding file extensions vs. file formats." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">ExtSpoof</span>
+    </div>
+    <div class="badge">Educational Tool</div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <h1 class="hero-title">
+        Change Photo <span class="gradient-text">Extensions</span><br/>Without Corrupting Data
+      </h1>
+      <p class="hero-sub">
+        Upload any image and disguise it with a fake file extension.<br/>
+        The photo data stays perfectly intact — only the label changes.
+      </p>
+    </section>
+
+    <!-- Upload Zone -->
+    <div class="card upload-card" id="uploadCard">
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon" id="dropIcon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="48" height="40" rx="4" stroke="currentColor" stroke-width="2.5" fill="none"/>
+            <circle cx="22" cy="26" r="5" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M8 44 L20 32 L28 40 L38 28 L56 44" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M40 20 L40 8 M36 12 L40 8 L44 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="drop-title" id="dropTitle">Drop your image here</p>
+        <p class="drop-sub">or click to browse</p>
+        <p class="drop-formats">Supports: JPG · PNG · WEBP · GIF · BMP · TIFF · ICO · AVIF</p>
+        <input type="file" id="fileInput" accept="image/*" hidden />
+      </div>
+
+      <!-- Preview (hidden until file selected) -->
+      <div class="preview-section" id="previewSection" style="display:none;">
+        <div class="preview-wrap">
+          <img id="previewImg" class="preview-img" src="" alt="Preview" />
+          <div class="preview-overlay">
+            <button class="btn-ghost" id="changeFileBtn">Change File</button>
+          </div>
+        </div>
+        <div class="file-info" id="fileInfo"></div>
+      </div>
+    </div>
+
+    <!-- Extension Picker -->
+    <div class="card ext-card" id="extCard" style="display:none;">
+      <h2 class="card-title">
+        <span class="card-icon">🎭</span>
+        Choose Fake Extension
+      </h2>
+      <p class="card-desc">Select the extension the file will be disguised as. The image data inside remains unchanged.</p>
+
+      <div class="ext-categories">
+        <!-- Documents -->
+        <div class="ext-group">
+          <span class="ext-group-label">Documents</span>
+          <div class="ext-chips">
+            <button class="ext-chip" data-ext="pdf">PDF</button>
+            <button class="ext-chip" data-ext="docx">DOCX</button>
+            <button class="ext-chip" data-ext="xlsx">XLSX</button>
+            <button class="ext-chip" data-ext="pptx">PPTX</button>
+            <button class="ext-chip" data-ext="txt">TXT</button>
+          </div>
+        </div>
+        <!-- Audio -->
+        <div class="ext-group">
+          <span class="ext-group-label">Audio</span>
+          <div class="ext-chips">
+            <button class="ext-chip" data-ext="mp3">MP3</button>
+            <button class="ext-chip" data-ext="wav">WAV</button>
+            <button class="ext-chip" data-ext="flac">FLAC</button>
+            <button class="ext-chip" data-ext="ogg">OGG</button>
+          </div>
+        </div>
+        <!-- Video -->
+        <div class="ext-group">
+          <span class="ext-group-label">Video</span>
+          <div class="ext-chips">
+            <button class="ext-chip" data-ext="mp4">MP4</button>
+            <button class="ext-chip" data-ext="avi">AVI</button>
+            <button class="ext-chip" data-ext="mkv">MKV</button>
+            <button class="ext-chip" data-ext="mov">MOV</button>
+          </div>
+        </div>
+        <!-- Archives -->
+        <div class="ext-group">
+          <span class="ext-group-label">Archives</span>
+          <div class="ext-chips">
+            <button class="ext-chip" data-ext="zip">ZIP</button>
+            <button class="ext-chip" data-ext="rar">RAR</button>
+            <button class="ext-chip" data-ext="7z">7Z</button>
+            <button class="ext-chip" data-ext="tar">TAR</button>
+          </div>
+        </div>
+        <!-- Other Images -->
+        <div class="ext-group">
+          <span class="ext-group-label">Other Images</span>
+          <div class="ext-chips">
+            <button class="ext-chip" data-ext="png">PNG</button>
+            <button class="ext-chip" data-ext="jpg">JPG</button>
+            <button class="ext-chip" data-ext="webp">WEBP</button>
+            <button class="ext-chip" data-ext="gif">GIF</button>
+            <button class="ext-chip" data-ext="bmp">BMP</button>
+            <button class="ext-chip" data-ext="tiff">TIFF</button>
+          </div>
+        </div>
+        <!-- Custom -->
+        <div class="ext-group">
+          <span class="ext-group-label">Custom</span>
+          <div class="ext-chips custom-input-wrap">
+            <span class="custom-dot">.</span>
+            <input
+              type="text"
+              id="customExt"
+              class="custom-ext-input"
+              placeholder="yourext"
+              maxlength="10"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected display -->
+      <div class="selected-ext-box" id="selectedExtBox" style="display:none;">
+        <div class="selected-row">
+          <div class="file-name-wrap">
+            <span class="fn-base" id="fnBase">photo</span>
+            <span class="fn-old-ext" id="fnOldExt">.jpg</span>
+            <span class="fn-arrow">→</span>
+            <span class="fn-base" id="fnBase2">photo</span>
+            <span class="fn-new-ext" id="fnNewExt">.pdf</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Row -->
+    <div class="action-row" id="actionRow" style="display:none;">
+      <button class="btn-primary" id="downloadBtn" disabled>
+        <span class="btn-icon">⬇</span>
+        <span>Download Disguised File</span>
+      </button>
+      <div class="warning-note">
+        ⚠️ The actual image bytes are unchanged. Only the filename extension is different.
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <section class="how-section">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📁</div>
+          <h3>Upload Image</h3>
+          <p>Select any photo from your device. We never send it to a server — everything runs locally in your browser.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">🎭</div>
+          <h3>Pick a Fake Extension</h3>
+          <p>Choose from documents, audio, video, archives — or type a completely custom extension.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">⬇</div>
+          <h3>Download</h3>
+          <p>The file downloads with the new extension. The image bytes are 100% untouched — rename it back to see the original.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info Box -->
+    <div class="info-box">
+      <div class="info-icon">💡</div>
+      <div class="info-text">
+        <strong>Why does this work?</strong> Operating systems use file extensions as hints, not as a guarantee of file type. 
+        The actual format is determined by the file's internal <em>magic bytes</em> (header). 
+        An image renamed to <code>.pdf</code> still contains <code>FF D8 FF</code> (JPEG magic bytes) inside — 
+        most image viewers can open it if you rename the extension back.
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>ExtSpoof · For educational purposes only · All processing is done locally in your browser</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
